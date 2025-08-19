@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Read File Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    #output {
+      margin-top: 20px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      white-space: pre-wrap; /* keep line breaks */
+    }
+  </style>
+</head>
+<body>
+  <h1>Choose a text file 📂</h1>
+  
+  <!-- File input -->
+  <input type="file" id="fileInput" accept=".txt">
+
+  <!-- Where we’ll show the file content -->
+  <div id="output">File content will appear here...</div>
+
+  <script>
+    const fileInput = document.getElementById("fileInput");
+    const output = document.getElementById("output");
+
+    // Listen for file selection
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files[0]; // First file selected
+      
+      if (file) {
+        const reader = new FileReader();
+        
+        // When the file is loaded, show its content
+        reader.onload = (event) => {
+          output.textContent = event.target.result;
+        };
+        
+        // Read the file as text
+        reader.readAsText(file);
+      } else {
+        output.textContent = "No file chosen!";
+      }
+    });
+  </script>
+</body>
+</html>
